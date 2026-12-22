@@ -19,3 +19,7 @@ entrypoint = "app.main:app"
 
 [[tool.vercel.subscribers]]
 entrypoint = "app.batch_worker:process_batch_job"
+
+[tool.pytest.ini_options]
+# Lets `pytest` import the app package from the repo root, the same as `python -m pytest`.
+pythonpath = ["."]
