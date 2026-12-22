@@ -11,3 +11,5 @@ frontend/dist/
 # Generated walkthrough video (publish to YouTube instead of committing)
 video/*.mp4
 video/work/
+
+.DS_Store
