@@ -18,7 +18,7 @@ jobs:
       - run: npm ci --prefix frontend --no-audit --no-fund
       - run: npm run build --prefix frontend
       - run: pip install -r requirements-dev.txt
-      - run: pytest -q
+      - run: python -m pytest -q
       - run: python scripts/evaluate_model.py --output /tmp/evaluation-breakdown.json
       - run: docker build -t tensorforge-mvp .
       - name: Verify published port and offline runtime

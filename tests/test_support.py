@@ -34,6 +34,7 @@ def test_customers_cannot_accept_or_read_other_customer_tickets(client,monkeypat
     assert client.get('/dashboard/api/tickets',headers=HEADERS).json()['records']==[]
     client.cookies.set('tf_customer',customer_cookie)
     assert client.get('/dashboard/api/tickets',headers=HEADERS).json()['records'][0]['id']==record['id']
+    monkeypatch.setenv('SUPPORT_PASSWORD','private-support-test-password')
     wrong=client.post('/dashboard/support/login',headers=HEADERS,json={'password':'wrong'})
     assert wrong.status_code==401
     assert client.post(path,headers=HEADERS,json={'team':record['finalTeam']}).status_code==403
